@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
-    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="1"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Kaan/Desktop/BrainLab/src/Main/BrainLab.java</file>
-            <file>file:/C:/Users/Kaan/Desktop/BrainLab/src/Games/AtomsPanel.java</file>
+            <file>file:/C:/Users/Enes%20Eren/Documents/GitHub/VisualProject/src/Main/BrainLab.java</file>
+            <file>file:/C:/Users/Enes%20Eren/Documents/GitHub/VisualProject/src/Main/MainFrame.java</file>
+            <file>file:/C:/Users/Enes%20Eren/Documents/GitHub/VisualProject/src/Games/AtomsPanel.java</file>
+            <file>file:/C:/Users/Enes%20Eren/Documents/GitHub/VisualProject/src/Games/PipesPanel.java</file>
+            <file>file:/C:/Users/Enes%20Eren/Documents/GitHub/VisualProject/src/Games/MamboPanel.java</file>
         </group>
     </open-files>
 </project-private>
