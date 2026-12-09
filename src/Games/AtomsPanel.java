@@ -21,14 +21,12 @@ class GamePanel extends JPanel{
 
 public class AtomsPanel extends JPanel{
     
-    ImageIcon listIcon = new ImageIcon("");
-    Image scaledListIcon = listIcon.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
     
     JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
     JPanel gamePanel = new GamePanel();
     JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 45));
     
-    CustomButton backButton = new CustomButton(new ImageIcon(scaledListIcon));
+    CustomButton backButton = new CustomButton();
     JLabel levelLabel = new JLabel("Atoms - Level 1");
     
     JButton eraserButton = new CustomButton("Eraser");
