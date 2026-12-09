@@ -1,41 +1,58 @@
 package Games;
 
+import CustomComponents.CustomButton;
 import javax.swing.*;
 import java.awt.*;
 
 class GamePanel extends JPanel{ 
+    
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        for(int x = 150; x <= 450; x += 75) {
+            g.drawLine(x, 25, x, 325);
+        }
+        
+        for(int y = 25; y <= 325; y += 75) {
+            g.drawLine(150, y, 450, y);
+        }
+    }
 }
 
 public class AtomsPanel extends JPanel{
     
-    JPanel northPanel = new JPanel(new BorderLayout(15, 15));
-    JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 50));
+    ImageIcon listIcon = new ImageIcon("");
+    Image scaledListIcon = listIcon.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
     
-    JButton backButton = new JButton(" ");
-    JLabel levelLabel = new JLabel("Atoms - Level");
+    JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
+    JPanel gamePanel = new GamePanel();
+    JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 45));
     
-    JButton eraserButton = new JButton("Eraser");
-    JButton undoButton = new JButton("Undo");
-    JButton hintButton = new JButton("Hint");
+    CustomButton backButton = new CustomButton(new ImageIcon(scaledListIcon));
+    JLabel levelLabel = new JLabel("Atoms - Level 1");
+    
+    JButton eraserButton = new CustomButton("Eraser");
+    JButton undoButton = new CustomButton("Undo");
+    JButton hintButton = new CustomButton("Hint");
     
     public AtomsPanel() {
-        setLayout(new BorderLayout(25, 25));
-        backButton.setPreferredSize(new Dimension(75, 40));
+        setLayout(new BorderLayout(25, 0));
+        setBackground(new Color(235, 244, 252));
+        
+        northPanel.setOpaque(false);
+        gamePanel.setOpaque(false);
+        southPanel.setOpaque(false);
         
         levelLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 24));
-        levelLabel.setAlignmentX(northPanel.getWidth() / 2);
         
-        eraserButton.setFont(new Font("Comic Sans MS", Font.BOLD, 16));
+        backButton.setPreferredSize(new Dimension(60, 60));
         eraserButton.setPreferredSize(new Dimension(100, 50));
-        
-        undoButton.setFont(new Font("Comic Sans MS", Font.BOLD, 16));
         undoButton.setPreferredSize(new Dimension(100, 50));
-        
-        hintButton.setFont(new Font("Comic Sans MS", Font.BOLD, 16));
         hintButton.setPreferredSize(new Dimension(100, 50));
-        
-        northPanel.add(backButton, BorderLayout.WEST);
-        northPanel.add(levelLabel, BorderLayout.CENTER);
+
+        northPanel.add(backButton);
+        northPanel.add(Box.createHorizontalStrut(105));
+        northPanel.add(levelLabel);
         
         southPanel.add(eraserButton);
         southPanel.add(Box.createHorizontalStrut(40));
@@ -44,7 +61,7 @@ public class AtomsPanel extends JPanel{
         southPanel.add(hintButton);
         
         add(northPanel, BorderLayout.NORTH);
-        add(new GamePanel(), BorderLayout.CENTER);
+        add(gamePanel, BorderLayout.CENTER);
         add(southPanel, BorderLayout.SOUTH);
     }
 }
