@@ -1,6 +1,7 @@
 package Games;
 
 import CustomComponents.CustomButton;
+import Main.MainFrame;
 import javax.swing.*;
 import java.awt.*;
 
@@ -20,20 +21,23 @@ class GamePanel extends JPanel{
 }
 
 public class AtomsPanel extends JPanel{
-    
-    
+    private final MainFrame frame;
+    ImageIcon icon = new ImageIcon("src/icons/backIcon.png");
+    Image scaledImage = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
     JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
     JPanel gamePanel = new GamePanel();
     JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 45));
     
-    CustomButton backButton = new CustomButton();
+    CustomButton backButton = new CustomButton(new ImageIcon(scaledImage));
     JLabel levelLabel = new JLabel("Atoms - Level 1");
     
     JButton eraserButton = new CustomButton("Eraser");
     JButton undoButton = new CustomButton("Undo");
     JButton hintButton = new CustomButton("Hint");
     
-    public AtomsPanel() {
+    public AtomsPanel(MainFrame frame) {
+        this.frame = frame;
+
         setLayout(new BorderLayout(25, 0));
         setBackground(new Color(235, 244, 252));
         
@@ -48,6 +52,10 @@ public class AtomsPanel extends JPanel{
         undoButton.setPreferredSize(new Dimension(100, 50));
         hintButton.setPreferredSize(new Dimension(100, 50));
 
+        backButton.addActionListener((e) -> {
+            frame.showScreen(MainFrame.MAIN);
+        });
+         
         northPanel.add(backButton);
         northPanel.add(Box.createHorizontalStrut(105));
         northPanel.add(levelLabel);
