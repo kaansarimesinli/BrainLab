@@ -19,9 +19,7 @@ public class CustomButton extends JButton{
     public CustomButton(Icon icon) {
         this(null, 16, icon);
     }
-     public CustomButton(Image icon) {
-        this(null, 16, icon);
-    }
+
     
     public CustomButton(String text, int fontSize) {
         this(text, fontSize, null);

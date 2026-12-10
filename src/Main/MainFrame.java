@@ -3,7 +3,7 @@ package Main;
 import Games.AtomsPanel;
 import Games.MamboPanel;
 import Games.PipesPanel;
-import Main.MainPanel;
+import Main.MenuPanel;
 import java.awt.CardLayout;
 import javax.swing.*;
 
@@ -21,7 +21,7 @@ public class MainFrame extends JFrame{
     private final AtomsPanel atomsPanel;
     private final MamboPanel mamboPanel;
     private final PipesPanel pipesPanel;
-    private final MainPanel mainPanel ;
+    private final MenuPanel mainPanel ;
 
     
     public MainFrame() {
@@ -35,7 +35,7 @@ public class MainFrame extends JFrame{
         atomsPanel = new AtomsPanel(this);
         mamboPanel = new MamboPanel(this);
         pipesPanel = new PipesPanel(this);
-        mainPanel = new MainPanel(this);
+        mainPanel = new MenuPanel(this);
         
         cardPanel.add(mainPanel,MAIN);
         cardPanel.add(mamboPanel,MAMBO);
