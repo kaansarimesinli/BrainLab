@@ -3,7 +3,7 @@ package Main;
 import Games.AtomsPanel;
 import Games.MamboPanel;
 import Games.PipesPanel;
-import Main.MenuPanel;
+import Main.SettingsPanel;
 import java.awt.CardLayout;
 import javax.swing.*;
 
@@ -13,7 +13,8 @@ public class MainFrame extends JFrame{
     public static final String PIPES = "PIPES";
     public static final String MAMBO = "MAMBO";
     public static final String ATOMS = "ATOMS";
-    public static final String MAIN = "MAIN";
+    public static final String SETTINGS = "SETTINGS";
+    public static final String MENU = "MENU";
     
     public static final CardLayout cards = new CardLayout();
     public final JPanel cardPanel = new JPanel(cards);
@@ -21,7 +22,8 @@ public class MainFrame extends JFrame{
     private final AtomsPanel atomsPanel;
     private final MamboPanel mamboPanel;
     private final PipesPanel pipesPanel;
-    private final MenuPanel mainPanel ;
+    private final SettingsPanel settingsPanel;
+    private final MenuPanel menuPanel ;
 
     
     public MainFrame() {
@@ -35,16 +37,19 @@ public class MainFrame extends JFrame{
         atomsPanel = new AtomsPanel(this);
         mamboPanel = new MamboPanel(this);
         pipesPanel = new PipesPanel(this);
-        mainPanel = new MenuPanel(this);
+        settingsPanel = new SettingsPanel(this);
+        menuPanel = new MenuPanel(this);
         
-        cardPanel.add(mainPanel,MAIN);
+        cardPanel.add(menuPanel,MENU);
         cardPanel.add(mamboPanel,MAMBO);
         cardPanel.add(pipesPanel,PIPES);
         cardPanel.add(atomsPanel,ATOMS);
+        cardPanel.add(settingsPanel,SETTINGS);
         
         add(cardPanel);
-        showScreen(MAIN);
+        showScreen(MENU);
         setVisible(true);
+       
 
     }
     public void showScreen(String screenName) {

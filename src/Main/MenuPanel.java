@@ -13,26 +13,44 @@ public class MenuPanel extends JPanel{
     private CustomButton mamboButton;
     private CustomButton pipesButton;
     private CustomButton atomsButton;
+    private CustomButton settingsButton;
     private CustomButton exitButton;
+    private JPanel buttonsPanel;
+
 
     public MenuPanel(MainFrame frame) {
         this.frame = frame;
-        setLayout(new BorderLayout(150,100));
+        setLayout(new BorderLayout(150,50));
         setBackground(new Color(235, 244, 252));
         
         brainLabel = new JLabel("BRAIN LAB",getWidth()/2);
         brainLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setOpaque(false);
-        mamboButton = new CustomButton("Mambo (10 Levels)");
-        mamboButton.setPreferredSize(new Dimension(300, 50));
-        pipesButton = new CustomButton("Pipes (10 Levels)");
-        pipesButton.setPreferredSize(new Dimension(300, 50));
-        atomsButton = new CustomButton("Atoms (10 Levels)");
-        atomsButton.setPreferredSize(new Dimension(300, 50));
-        exitButton = new CustomButton("Exit");
         
-      //  buttonsPanel.setBounds(getWidth()/2, getHeight()/2-mamboButton.getHeight(),mamboButton.getWidth(), mamboButton.getHeight()*3);
+        buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new BoxLayout(buttonsPanel,BoxLayout.Y_AXIS));
+        buttonsPanel.setOpaque(false);
+        
+        mamboButton = new CustomButton("Mambo (10 Levels)");
+        mamboButton.setMaximumSize(new Dimension(300, 50));
+        mamboButton.setAlignmentX(CENTER_ALIGNMENT);
+        
+        pipesButton = new CustomButton("Pipes (10 Levels)");
+        pipesButton.setMaximumSize(new Dimension(300, 50));
+        pipesButton.setAlignmentX(CENTER_ALIGNMENT);
+        
+        atomsButton = new CustomButton("Atoms (10 Levels)");
+        atomsButton.setMaximumSize(new Dimension(300, 50));
+        atomsButton.setAlignmentX(CENTER_ALIGNMENT);
+        
+        settingsButton = new CustomButton("Settings");
+        settingsButton.setMaximumSize(new Dimension(300, 50));
+        settingsButton.setAlignmentX(CENTER_ALIGNMENT);
+  
+        exitButton = new CustomButton("Exit");
+        exitButton.setMaximumSize(new Dimension(300,50));
+        exitButton.setAlignmentX(CENTER_ALIGNMENT);
+        
+  
 
         
        mamboButton.addActionListener((e) -> {
@@ -45,17 +63,30 @@ public class MenuPanel extends JPanel{
                       frame.showScreen(MainFrame.ATOMS);
 
        });
+       settingsButton.addActionListener((e) -> {
+           frame.showScreen(MainFrame.SETTINGS);
+       });
        exitButton.addActionListener((e) -> {
           System.exit(0);
        });
        
         add(brainLabel,BorderLayout.NORTH);
         buttonsPanel.add(mamboButton);
+        buttonsPanel.add(Box.createVerticalStrut(30));
+
         buttonsPanel.add(pipesButton);
+        buttonsPanel.add(Box.createVerticalStrut(30));
+
         buttonsPanel.add(atomsButton);
-        add(buttonsPanel,BorderLayout.CENTER);
+        buttonsPanel.add(Box.createVerticalStrut(30));
+
+        buttonsPanel.add(settingsButton);
+        buttonsPanel.add(Box.createVerticalStrut(30));
         
-        add(exitButton,BorderLayout.PAGE_END);
+        buttonsPanel.add(exitButton);
+     
+        add(buttonsPanel,BorderLayout.CENTER);
+       
     }
 
     

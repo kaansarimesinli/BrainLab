@@ -22,7 +22,7 @@ class GamePanel extends JPanel{
 public class PipesPanel extends JPanel{
     private final MainFrame frame;
     
-      ImageIcon icon = new ImageIcon("src/icons/backIcon.png");
+    ImageIcon icon = new ImageIcon("src/icons/backIcon.png");
     Image scaledImage = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
 
     JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
@@ -53,7 +53,7 @@ public class PipesPanel extends JPanel{
         hintButton.setPreferredSize(new Dimension(100, 50));
 
          backButton.addActionListener((e) -> {
-            frame.showScreen(MainFrame.MAIN);
+            frame.showScreen(MainFrame.MENU);
         });
          
         northPanel.add(backButton);
