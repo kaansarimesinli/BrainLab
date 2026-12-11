@@ -53,7 +53,7 @@ public class AtomsPanel extends JPanel{
         hintButton.setPreferredSize(new Dimension(100, 50));
 
         backButton.addActionListener((e) -> {
-            frame.showScreen(MainFrame.MENU);
+            frame.showScreen(MainFrame.ATOMS_LEVELS);
         });
          
         northPanel.add(backButton);

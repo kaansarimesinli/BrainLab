@@ -1,7 +1,7 @@
 package Main;
 
 import CustomComponents.CustomButton;
-import Games.LevelsPanel;
+import CustomComponents.CustomLevelsPanel;
 import java.awt.*;
 import javax.swing.*;
 import Main.MainFrame;
@@ -60,20 +60,17 @@ public class MenuPanel extends JPanel{
 
         
        mamboButton.addActionListener((e) -> {
-           frame.showScreen(MainFrame.MAMBO);                     
+           frame.showScreen(MainFrame.MAMBO_LEVELS);                     
        });
        pipesButton.addActionListener((e) -> {
-                      frame.showScreen(MainFrame.PIPES);                                
+                      frame.showScreen(MainFrame.PIPES_LEVELS);                                
         });
        atomsButton.addActionListener((e) -> {
-                      frame.showScreen(MainFrame.ATOMS);
+                      frame.showScreen(MainFrame.ATOMS_LEVELS);
 
        });
        settingsButton.addActionListener((e) -> {
            frame.showScreen(MainFrame.SETTINGS);
-       });
-       levelsButton.addActionListener((e) -> {
-           frame.showScreen(MainFrame.LEVELS);
        });
        exitButton.addActionListener((e) -> {
           System.exit(0);
@@ -90,9 +87,6 @@ public class MenuPanel extends JPanel{
         buttonsPanel.add(Box.createVerticalStrut(30));
 
         buttonsPanel.add(settingsButton);
-        buttonsPanel.add(Box.createVerticalStrut(30));
-        
-        buttonsPanel.add(levelsButton);
         buttonsPanel.add(Box.createVerticalStrut(30));
         
         buttonsPanel.add(exitButton);
