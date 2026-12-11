@@ -1,10 +1,11 @@
 package Main;
 
-import Games.AtomsPanel;
+import Games.*;
+import Games.LevelsPanel;
 import Games.MamboPanel;
 import Games.PipesPanel;
-import Main.SettingsPanel;
-import java.awt.CardLayout;
+import Main.*;
+import java.awt.*;
 import javax.swing.*;
 
 public class MainFrame extends JFrame{
@@ -15,6 +16,8 @@ public class MainFrame extends JFrame{
     public static final String ATOMS = "ATOMS";
     public static final String SETTINGS = "SETTINGS";
     public static final String MENU = "MENU";
+    public static final String LEVELS = "LEVELS";
+    
     
     public static final CardLayout cards = new CardLayout();
     public final JPanel cardPanel = new JPanel(cards);
@@ -23,6 +26,7 @@ public class MainFrame extends JFrame{
     private final MamboPanel mamboPanel;
     private final PipesPanel pipesPanel;
     private final SettingsPanel settingsPanel;
+    private final LevelsPanel levelsPanel;
     private final MenuPanel menuPanel ;
 
     
@@ -38,12 +42,14 @@ public class MainFrame extends JFrame{
         mamboPanel = new MamboPanel(this);
         pipesPanel = new PipesPanel(this);
         settingsPanel = new SettingsPanel(this);
+        levelsPanel = new LevelsPanel(this,"Levels");
         menuPanel = new MenuPanel(this);
         
         cardPanel.add(menuPanel,MENU);
         cardPanel.add(mamboPanel,MAMBO);
         cardPanel.add(pipesPanel,PIPES);
         cardPanel.add(atomsPanel,ATOMS);
+        cardPanel.add(levelsPanel,LEVELS);
         cardPanel.add(settingsPanel,SETTINGS);
         
         add(cardPanel);

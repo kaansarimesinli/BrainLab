@@ -1,6 +1,7 @@
 package Main;
 
 import CustomComponents.CustomButton;
+import Games.LevelsPanel;
 import java.awt.*;
 import javax.swing.*;
 import Main.MainFrame;
@@ -15,6 +16,7 @@ public class MenuPanel extends JPanel{
     private CustomButton atomsButton;
     private CustomButton settingsButton;
     private CustomButton exitButton;
+    private CustomButton levelsButton;
     private JPanel buttonsPanel;
 
 
@@ -29,6 +31,10 @@ public class MenuPanel extends JPanel{
         buttonsPanel = new JPanel();
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel,BoxLayout.Y_AXIS));
         buttonsPanel.setOpaque(false);
+        
+        levelsButton = new CustomButton("Levels");
+        levelsButton.setMaximumSize(new Dimension(300, 50));
+        levelsButton.setAlignmentX(CENTER_ALIGNMENT);
         
         mamboButton = new CustomButton("Mambo (10 Levels)");
         mamboButton.setMaximumSize(new Dimension(300, 50));
@@ -66,6 +72,9 @@ public class MenuPanel extends JPanel{
        settingsButton.addActionListener((e) -> {
            frame.showScreen(MainFrame.SETTINGS);
        });
+       levelsButton.addActionListener((e) -> {
+           frame.showScreen(MainFrame.LEVELS);
+       });
        exitButton.addActionListener((e) -> {
           System.exit(0);
        });
@@ -81,6 +90,9 @@ public class MenuPanel extends JPanel{
         buttonsPanel.add(Box.createVerticalStrut(30));
 
         buttonsPanel.add(settingsButton);
+        buttonsPanel.add(Box.createVerticalStrut(30));
+        
+        buttonsPanel.add(levelsButton);
         buttonsPanel.add(Box.createVerticalStrut(30));
         
         buttonsPanel.add(exitButton);
