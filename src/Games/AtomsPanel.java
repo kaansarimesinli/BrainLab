@@ -22,22 +22,22 @@ class GamePanel extends JPanel{
 
 public class AtomsPanel extends JPanel{
     private final MainFrame frame;
-    ImageIcon icon = new ImageIcon("src/icons/backIcon.png");
-    Image scaledImage = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-    JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
-    JPanel gamePanel = new GamePanel();
-    JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 45));
+    private ImageIcon icon = new ImageIcon("src/icons/backIcon.png");
+    private Image scaledImage = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+    private JPanel northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 15));
+    private JPanel gamePanel = new GamePanel();
+    private JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 45));
     
-    CustomButton backButton = new CustomButton(new ImageIcon(scaledImage));
-    JLabel levelLabel = new JLabel("Atoms - Level 1");
+    private CustomButton backButton = new CustomButton(new ImageIcon(scaledImage));
+    private JLabel levelLabel = new JLabel("Atoms - Level 1");
     
-    JButton eraserButton = new CustomButton("Eraser");
-    JButton undoButton = new CustomButton("Undo");
-    JButton hintButton = new CustomButton("Hint");
+    private JButton eraserButton = new CustomButton("Eraser");
+    private JButton undoButton = new CustomButton("Undo");
+    private JButton hintButton = new CustomButton("Hint");
     
     public AtomsPanel(MainFrame frame) {
         this.frame = frame;
-
+        
         setLayout(new BorderLayout(25, 0));
         setBackground(new Color(235, 244, 252));
         

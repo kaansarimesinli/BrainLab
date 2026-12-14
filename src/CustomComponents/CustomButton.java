@@ -7,6 +7,7 @@ import java.awt.event.*;
 public class CustomButton extends JButton{
     
     private final Color defaultBg = new Color(246, 250, 240);
+    private final Color outlineBg = new Color(16, 22, 38);
     
     public CustomButton() {
         this(null, 16, null);
@@ -79,9 +80,9 @@ public class CustomButton extends JButton{
         }
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
         
-        g2.setColor(Color.BLACK);
+        g2.setColor(outlineBg);
         g2.setStroke(new BasicStroke(2));
-        g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 20, 20);
+        g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 18, 18);
         
         g2.dispose();
         

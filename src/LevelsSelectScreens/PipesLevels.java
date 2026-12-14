@@ -1,4 +1,4 @@
-package CustomComponents.LevelsSelectScreens;
+package LevelsSelectScreens;
 
 import CustomComponents.CustomLevelsPanel;
 import Main.MainFrame;

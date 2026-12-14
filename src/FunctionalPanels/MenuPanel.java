@@ -1,9 +1,11 @@
-package Main;
+package FunctionalPanels;
 
 import CustomComponents.CustomButton;
 import CustomComponents.CustomLevelsPanel;
+import CustomComponents.ThemeColors;
 import java.awt.*;
 import javax.swing.*;
+import Main.MainFrame;
 import Main.MainFrame;
 
 
@@ -23,7 +25,7 @@ public class MenuPanel extends JPanel{
     public MenuPanel(MainFrame frame) {
         this.frame = frame;
         setLayout(new BorderLayout(150,50));
-        setBackground(new Color(235, 244, 252));
+        setBackground(ThemeColors.background());
         
         brainLabel = new JLabel("BRAIN LAB",getWidth()/2);
         brainLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
